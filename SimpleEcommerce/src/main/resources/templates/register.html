@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shopora | Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#090b16;
+            overflow:hidden;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:550px;
+            height:550px;
+            border-radius:50%;
+            background:#7c3aed;
+            top:-250px;
+            left:-220px;
+            opacity:.22;
+            filter:blur(70px);
+        }
+
+        body::after{
+            content:"";
+            position:absolute;
+            width:450px;
+            height:450px;
+            border-radius:50%;
+            background:#ec4899;
+            bottom:-180px;
+            right:-180px;
+            opacity:.20;
+            filter:blur(70px);
+        }
+
+        .register-box{
+            position:relative;
+            z-index:10;
+            width:900px;
+            display:flex;
+            border-radius:25px;
+            overflow:hidden;
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(18px);
+            box-shadow:0 30px 70px rgba(0,0,0,.45);
+        }
+
+        .left{
+            width:45%;
+            background:linear-gradient(135deg,#7c3aed,#db2777);
+            color:white;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:45px;
+            text-align:center;
+        }
+
+        .left .logo{
+            font-size:100px;
+            margin-bottom:25px;
+        }
+
+        .left h1{
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        .left p{
+            line-height:1.8;
+            font-size:17px;
+            color:#f3f4f6;
+        }
+
+        .right{
+            width:55%;
+            background:#111827;
+            padding:45px;
+        }
+
+        .right h2{
+            text-align:center;
+            color:white;
+            margin-bottom:30px;
+            font-weight:bold;
+        }
+
+        .form-control{
+            height:52px;
+            border:none;
+            border-radius:12px;
+            background:#1f2937;
+            color:white;
+            margin-bottom:18px;
+        }
+
+        .form-control::placeholder{
+            color:#9ca3af;
+        }
+
+        .form-control:focus{
+            background:#1f2937;
+            color:white;
+            box-shadow:0 0 10px rgba(168,85,247,.5);
+        }
+
+        .btn-register{
+            width:100%;
+            height:52px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,#7c3aed,#db2777);
+            color:white;
+            font-size:17px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-register:hover{
+            transform:translateY(-3px);
+            box-shadow:0 12px 28px rgba(219,39,119,.35);
+        }
+
+        .bottom-text{
+            text-align:center;
+            margin-top:20px;
+            color:#d1d5db;
+        }
+
+        a{
+            color:#d8b4fe;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        a:hover{
+            color:white;
+        }
+
+        @media(max-width:900px){
+
+            .register-box{
+                flex-direction:column;
+                width:92%;
+            }
+
+            .left,
+            .right{
+                width:100%;
+            }
+
+            .left{
+                padding:35px;
+            }
+
+            .left h1{
+                font-size:38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <div class="left">
+
+        <div class="logo">🛒</div>
+
+        <h1>Shopora</h1>
+
+        <p>
+            Join thousands of happy customers and experience
+            premium online shopping with a beautiful and secure platform.
+        </p>
+
+    </div>
+
+    <div class="right">
+
+        <h2>Create Your Account</h2>
+
+        <form method="post" action="/register">
+
+            <input
+                name="name"
+                class="form-control"
+                placeholder="Full Name">
+
+            <input
+                name="email"
+                class="form-control"
+                placeholder="Email Address">
+
+            <input
+                name="password"
+                type="password"
+                class="form-control"
+                placeholder="Password">
+
+            <input
+                name="phone"
+                class="form-control"
+                placeholder="Phone Number">
+
+            <button class="btn-register">
+                Register
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

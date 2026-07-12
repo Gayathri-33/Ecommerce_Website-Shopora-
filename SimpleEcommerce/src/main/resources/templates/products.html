@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Shopora | Products</title>
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: "Segoe UI", sans-serif;
+		}
+
+		body {
+			background: #0b1120;
+			color: white;
+		}
+
+		.navbar {
+			height: 75px;
+			background: #111827;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 0 7%;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, .35);
+		}
+
+		.logo {
+			font-size: 30px;
+			font-weight: bold;
+		}
+
+		.logo span {
+			color: #ec4899;
+		}
+
+		.addBtn {
+			text-decoration: none;
+			padding: 12px 22px;
+			background: linear-gradient(135deg, #7c3aed, #ec4899);
+			color: white;
+			border-radius: 10px;
+			font-weight: bold;
+			transition: .3s;
+		}
+
+		.addBtn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 10px 25px rgba(236, 72, 153, .35);
+		}
+
+		.container {
+			width: 92%;
+			margin: 40px auto;
+		}
+
+		.heading {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 35px;
+		}
+
+		.heading h1 {
+			font-size: 42px;
+		}
+
+		.search {
+			width: 320px;
+			padding: 13px 18px;
+			border: none;
+			border-radius: 30px;
+			outline: none;
+			background: #1e293b;
+			color: white;
+			font-size: 15px;
+		}
+
+		.products {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+		}
+
+		.card {
+			background: #1e293b;
+			border-radius: 20px;
+			overflow: hidden;
+			transition: .35s;
+			border: 1px solid #334155;
+		}
+
+		.card:hover {
+			transform: translateY(-10px);
+			border-color: #a855f7;
+			box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+		}
+
+		.image {
+			height: 220px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-size: 90px;
+			background: linear-gradient(135deg, #7c3aed, #ec4899);
+		}
+
+		.details {
+			padding: 25px;
+		}
+
+		.details h2 {
+			margin-bottom: 15px;
+			font-size: 28px;
+		}
+
+		.price {
+			font-size: 28px;
+			font-weight: bold;
+			color: #22c55e;
+			margin-bottom: 15px;
+		}
+
+		.desc {
+			color: #cbd5e1;
+			line-height: 1.7;
+			min-height: 80px;
+			margin-bottom: 20px;
+		}
+
+		.btns {
+			display: flex;
+			gap: 12px;
+		}
+
+		.btn {
+			flex: 1;
+			padding: 12px;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-weight: bold;
+			transition: .3s;
+		}
+
+		.view {
+			background: #7c3aed;
+			color: white;
+		}
+
+		.buy {
+			background: #ec4899;
+			color: white;
+		}
+
+		.btn:hover {
+			transform: scale(1.03);
+		}
+
+		hr {
+			display: none;
+		}
+
+		.footer {
+			margin-top: 60px;
+			padding: 30px;
+			text-align: center;
+			color: #94a3b8;
+		}
+
+		@media(max-width:768px) {
+
+			.heading {
+				flex-direction: column;
+				gap: 20px;
+			}
+
+			.search {
+				width: 100%;
+			}
+
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="navbar">
+
+		<div class="logo">
+			Shop<span>ora</span>
+		</div>
+
+		<a href="/AddProduct" class="addBtn">
+			+ Add Product
+		</a>
+
+	</div>
+
+	<div class="container">
+
+		<div class="heading">
+
+			<h1>Featured Products</h1>
+
+			<input class="search" placeholder="Search Products...">
+
+		</div>
+
+		<div class="products">
+
+			<div class="card" th:each="p : ${products}">
+
+				<div class="image">
+					🛍️
+				</div>
+
+				<div class="details">
+
+					<h2 th:text="${p.name}"></h2>
+
+					<div class="price">
+						₹ <span th:text="${p.price}"></span>
+					</div>
+
+					<div class="desc">
+						<span th:text="${p.description}"></span>
+					</div>
+
+					<div class="btns">
+
+						<button class="btn view">
+							View
+						</button>
+
+						<button class="btn buy">
+							Buy Now
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+		<div class="footer">
+
+			© 2026 Shopora. Premium Shopping Experience.
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>
